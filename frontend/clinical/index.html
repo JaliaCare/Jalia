@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalia Care+ | Clinical Dashboard</title>
+
+    <style>
+        :root {
+            --navy: #071b3a;
+            --navy2: #0c2853;
+            --gold: #f7b93e;
+            --bg: #f6f7fb;
+            --text: #14213d;
+            --muted: #697386;
+            --white: #ffffff;
+            --border: #e7eaf1;
+            --green: #18a66a;
+            --red: #e34d59;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            min-height: 75px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .portal-label {
+            color: #d5deed;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: var(--navy);
+            font-size: 29px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .refresh-btn {
+            padding: 11px 18px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            color: var(--navy);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .refresh-btn:hover {
+            background: #f0f3f9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            color: var(--navy);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search:focus {
+            border-color: var(--gold);
+        }
+
+        .request-list {
+            max-height: 620px;
+            overflow-y: auto;
+        }
+
+        .request {
+            padding: 19px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .request:hover {
+            background: #f8f9fc;
+        }
+
+        .request.active {
+            background: #fff8e9;
+            border-left: 4px solid var(--gold);
+        }
+
+        .request-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .request h3 {
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .request p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff2d6;
+            color: #946000;
+        }
+
+        .accepted {
+            background: #e7f1ff;
+            color: #225ba5;
+        }
+
+        .in-progress {
+            background: #eee8ff;
+            color: #6844a5;
+        }
+
+        .completed {
+            background: #e5f7ed;
+            color: #087c49;
+        }
+
+        .rejected {
+            background: #ffe8e8;
+            color: #b42332;
+        }
+
+        .details-body {
+            padding: 23px;
+        }
+
+        .empty {
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .patient-title {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .patient-title h2 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .patient-title p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 15px;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .actions {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .actions h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 13px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .action-btn {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-accept {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-progress {
+            background: #eee8ff;
+            color: #6844a5;
+        }
+
+        .btn-complete {
+            background: #e5f7ed;
+            color: #087c49;
+        }
+
+        .btn-reject {
+            background: #ffe8e8;
+            color: #b42332;
+        }
+
+        .notice {
+            display: none;
+            margin-bottom: 17px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .notice.success {
+            display: block;
+            background: #e5f7ed;
+            color: #087c49;
+        }
+
+        .notice.error {
+            display: block;
+            background: #ffe8e8;
+            color: #b42332;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 950px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 0 13px;
+            }
+
+            .heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .portal-label {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Jalia <span>Care+</span></div>
+    <div class="portal-label">Clinical Management Portal</div>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <div>
+            <h1>Clinical Dashboard</h1>
+            <p>Review and manage incoming patient care requests.</p>
+        </div>
+
+        <button class="refresh-btn" onclick="loadRequests()">
+            Refresh Requests
+        </button>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Requests</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Accepted</p>
+            <h2 id="acceptedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2 id="completedCount">0</h2>
+        </div>
+
+    </section>
+
+    <div id="notice" class="notice"></div>
+
+    <section class="dashboard-grid">
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h2>Patient Requests</h2>
+
+                <input
+                    type="text"
+                    class="search"
+                    id="searchInput"
+                    placeholder="Search by patient name or condition..."
+                >
+            </div>
+
+            <div class="request-list" id="requestList">
+                <div class="empty">Loading requests...</div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h2>Patient Information</h2>
+            </div>
+
+            <div class="details-body" id="patientDetails">
+                <div class="empty">
+                    Select a patient request to view details.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Jalia Care+. All rights reserved.
+</footer>
+
+<script>
+    const API_URL = "http://localhost:3000";
+
+    let requests = [];
+    let selectedId = null;
+
+    const requestList = document.getElementById("requestList");
+    const patientDetails = document.getElementById("patientDetails");
+    const searchInput = document.getElementById("searchInput");
+    const notice = document.getElementById("notice");
+
+    function showNotice(message, type) {
+        notice.textContent = message;
+        notice.className = "notice " + type;
+
+        setTimeout(() => {
+            notice.className = "notice";
+        }, 4000);
+    }
+
+    function statusClass(status) {
+        return status.toLowerCase().replace(/\s+/g, "-");
+    }
+
+    function updateStatistics() {
+        document.getElementById("totalCount").textContent = requests.length;
+
+        document.getElementById("pendingCount").textContent =
+            requests.filter(r => r.status === "Pending").length;
+
+        document.getElementById("acceptedCount").textContent =
+            requests.filter(r => r.status === "Accepted").length;
+
+        document.getElementById("completedCount").textContent =
+            requests.filter(r => r.status === "Completed").length;
+    }
+
+    function renderRequests() {
+        const search = searchInput.value.toLowerCase().trim();
+
+        const filtered = requests.filter(request =>
+            (request.patient_name || "").toLowerCase().includes(search) ||
+            (request.condition || "").toLowerCase().includes(search) ||
+            (request.county || "").toLowerCase().includes(search)
+        );
+
+        if (filtered.length === 0) {
+            requestList.innerHTML =
+                '<div class="empty">No matching patient requests found.</div>';
+            return;
+        }
+
+        requestList.innerHTML = filtered.map(request => `
+            <div
+                class="request ${selectedId === request.id ? "active" : ""}"
+                onclick="selectRequest(${request.id})"
+            >
+                <div class="request-top">
+                    <h3>${escapeHTML(request.patient_name)}</h3>
+
+                    <span class="status ${statusClass(request.status)}">
+                        ${escapeHTML(request.status)}
+                    </span>
+                </div>
+
+                <p>Request #${request.id}</p>
+                <p>${escapeHTML(request.condition || "Not specified")} ·
+                   ${escapeHTML(request.county || "Location not specified")}</p>
+            </div>
+        `).join("");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function selectRequest(id) {
+        selectedId = id;
+
+        const patient = requests.find(request => request.id === id);
+
+        if (!patient) return;
+
+        renderRequests();
+
+        patientDetails.innerHTML = `
+            <div class="patient-title">
+                <h2>${escapeHTML(patient.patient_name)}</h2>
+                <p>Patient Request #${patient.id}</p>
+                <p>Submitted: ${escapeHTML(patient.created_at)}</p>
+            </div>
+
+            <div class="detail-grid">
+
+                <div>
+                    <p class="detail-label">Patient Condition</p>
+                    <p class="detail-value">${escapeHTML(patient.condition || "Not specified")}</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">Diagnosis</p>
+                    <p class="detail-value">${escapeHTML(patient.diagnoses || "Not provided")}</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">County</p>
+                    <p class="detail-value">${escapeHTML(patient.county || "Not specified")}</p>
+                </div>
+
+                <div>
+                    <p class="detail-label">Preferred Schedule</p>
+                    <p class="detail-value">${escapeHTML(patient.schedule || "Not specified")}</p>
+                </div>
+
+                <div class="full">
+                    <p class="detail-label">Additional Details</p>
+                    <p class="detail-value">${escapeHTML(patient.details || "No additional details provided")}</p>
+                </div>
+
+                <div class="full">
+                    <p class="detail-label">Current Status</p>
+                    <span class="status ${statusClass(patient.status)}">
+                        ${escapeHTML(patient.status)}
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <h3>Update Request Status</h3>
+
+                <div class="action-buttons">
+
+                    <button
+                        class="action-btn btn-accept"
+                        onclick="updateStatus(${patient.id}, 'Accepted')"
+                        ${patient.status === "Accepted" ? "disabled" : ""}
+                    >
+                        Accept
+                    </button>
+
+                    <button
+                        class="action-btn btn-progress"
+                        onclick="updateStatus(${patient.id}, 'In Progress')"
+                        ${patient.status === "In Progress" ? "disabled" : ""}
+                    >
+                        In Progress
+                    </button>
+
+                    <button
+                        class="action-btn btn-complete"
+                        onclick="updateStatus(${patient.id}, 'Completed')"
+                        ${patient.status === "Completed" ? "disabled" : ""}
+                    >
+                        Complete
+                    </button>
+
+                    <button
+                        class="action-btn btn-reject"
+                        onclick="updateStatus(${patient.id}, 'Rejected')"
+                        ${patient.status === "Rejected" ? "disabled" : ""}
+                    >
+                        Reject
+                    </button>
+
+                </div>
+            </div>
+        `;
+    }
+
+    async function loadRequests() {
+        try {
+            const response = await fetch(`${API_URL}/api/care-requests`);
+
+            if (!response.ok) {
+                throw new Error("Could not retrieve patient requests.");
+            }
+
+            requests = await response.json();
+
+            updateStatistics();
+            renderRequests();
+
+            if (selectedId !== null &&
+                requests.some(request => request.id === selectedId)) {
+                selectRequest(selectedId);
+            } else if (requests.length > 0) {
+                selectRequest(requests[0].id);
+            } else {
+                selectedId = null;
+                patientDetails.innerHTML =
+                    '<div class="empty">No patient requests available.</div>';
+            }
+
+        } catch (error) {
+            console.error(error);
+
+            requestList.innerHTML =
+                '<div class="empty">Unable to load requests. Check that the backend is running.</div>';
+        }
+    }
+
+    async function updateStatus(id, status) {
+        try {
+            const response = await fetch(
+                `${API_URL}/api/care-requests/${id}/status`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ status })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Status update failed.");
+            }
+
+            showNotice("Patient request status updated successfully.", "success");
+
+            await loadRequests();
+
+        } catch (error) {
+            console.error(error);
+            showNotice(error.message, "error");
+        }
+    }
+
+    searchInput.addEventListener("input", renderRequests);
+
+    loadRequests();
+
+    // Refresh requests automatically every 15 seconds.
+    setInterval(loadRequests, 15000);
+</script>
+
+</body>
+</html>

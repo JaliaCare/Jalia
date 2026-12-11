@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalia Care+ | Patient Portal</title>
+
+    <style>
+        :root {
+            --navy: #071b3a;
+            --navy2: #0c2853;
+            --gold: #f7b93e;
+            --gold2: #ffd36b;
+            --cream: #fff5df;
+            --bg: #f6f7fb;
+            --text: #14213d;
+            --muted: #697386;
+            --white: #ffffff;
+            --border: #e7eaf1;
+            --green: #18a66a;
+            --red: #e34d59;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 39px;
+            height: 39px;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .header-label {
+            color: #d8dfeb;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro small {
+            color: #a36d0c;
+            background: var(--cream);
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .intro h1 {
+            color: var(--navy);
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card, .info-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(7, 27, 58, 0.04);
+        }
+
+        .form-card h2 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(247, 185, 62, 0.13);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 15px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy2);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .success {
+            display: block;
+            background: #e8f8f0;
+            color: #087c49;
+            border: 1px solid #b8ebd1;
+        }
+
+        .error {
+            display: block;
+            background: #fff0f0;
+            color: #b42332;
+            border: 1px solid #ffd0d0;
+        }
+
+        .info-card {
+            background: var(--navy);
+            color: white;
+        }
+
+        .info-card h3 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #d5deed;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding: 17px 0;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            font-size: 13px;
+            color: #d5deed;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .info-card {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .header-label {
+                display: none;
+            }
+
+            main {
+                margin-top: 30px;
+            }
+
+            .intro h1 {
+                font-size: 27px;
+            }
+
+            .form-card, .info-card {
+                padding: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">+</div>
+        <div>Jalia <span>Care+</span></div>
+    </div>
+
+    <div class="header-label">Patient Care Portal</div>
+</header>
+
+<main>
+
+    <section class="intro">
+        <small>YOUR CARE, OUR PRIORITY</small>
+        <h1>Tell Us About Your Patient</h1>
+        <p>
+            Share a few details about the care required.
+            Our care team can use this information to review
+            your request and identify suitable support.
+        </p>
+    </section>
+
+    <section class="content">
+
+        <div class="form-card">
+
+            <h2>Care Request Information</h2>
+
+            <p class="form-description">
+                Please complete the information below.
+                Fields marked with * are required.
+            </p>
+
+            <form id="careRequestForm">
+
+                <div class="form-grid">
+
+                    <div class="field full">
+                        <label for="patient-name">Patient Name *</label>
+                        <input
+                            type="text"
+                            id="patient-name"
+                            placeholder="Enter patient's full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="patient-condition">Patient Condition *</label>
+                        <select id="patient-condition" required>
+                            <option value="">Select condition</option>
+                            <option value="Elderly Care">Elderly Care</option>
+                            <option value="Post-Hospital Care">Post-Hospital Care</option>
+                            <option value="Childcare">Childcare</option>
+                            <option value="Disability Support">Disability Support</option>
+                            <option value="Chronic Illness Support">Chronic Illness Support</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="diagnoses">Diagnosis / Conditions</label>
+                        <input
+                            type="text"
+                            id="diagnoses"
+                            placeholder="Enter diagnosis if applicable"
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="care-details">Additional Details</label>
+                        <textarea
+                            id="care-details"
+                            placeholder="Describe the type of assistance required..."
+                        ></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="care-county">Preferred County</label>
+                        <select id="care-county">
+                            <option value="">Select county</option>
+                            <option value="Nairobi">Nairobi</option>
+                            <option value="Kiambu">Kiambu</option>
+                            <option value="Machakos">Machakos</option>
+                            <option value="Kajiado">Kajiado</option>
+                            <option value="Nakuru">Nakuru</option>
+                            <option value="Mombasa">Mombasa</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="care-schedule">Preferred Schedule</label>
+                        <select id="care-schedule">
+                            <option value="">Select schedule</option>
+                            <option value="Day Care">Day Care</option>
+                            <option value="Night Care">Night Care</option>
+                            <option value="24-Hour Care">24-Hour Care</option>
+                            <option value="Live-In Care">Live-In Care</option>
+                            <option value="Flexible">Flexible</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit Care Request
+                </button>
+
+                <div id="formMessage" class="message" role="status"></div>
+
+            </form>
+        </div>
+
+        <aside class="info-card">
+
+            <h3>How Jalia Care+ Works</h3>
+
+            <p>
+                We aim to make accessing care simpler by
+                connecting care requests with appropriate
+                care services.
+            </p>
+
+            <div class="info-item">
+                <strong>01. Submit Request</strong>
+                <span>Provide information about the patient's care needs.</span>
+            </div>
+
+            <div class="info-item">
+                <strong>02. Request Review</strong>
+                <span>The care team reviews the submitted information.</span>
+            </div>
+
+            <div class="info-item">
+                <strong>03. Care Coordination</strong>
+                <span>Suitable care arrangements can then be considered.</span>
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Jalia Care+. All rights reserved.
+</footer>
+
+<script>
+    const API_URL = "http://localhost:3000";
+
+    const form = document.getElementById("careRequestForm");
+    const message = document.getElementById("formMessage");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const careRequest = {
+            patientName: document.getElementById("patient-name").value.trim(),
+            condition: document.getElementById("patient-condition").value,
+            diagnoses: document.getElementById("diagnoses").value.trim(),
+            details: document.getElementById("care-details").value.trim(),
+            county: document.getElementById("care-county").value,
+            schedule: document.getElementById("care-schedule").value
+        };
+
+        message.className = "message";
+        message.textContent = "";
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+
+        try {
+            const response = await fetch(
+                `${API_URL}/api/care-requests`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(careRequest)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Could not submit request.");
+            }
+
+            message.className = "message success";
+            message.textContent =
+                `Your care request was submitted successfully. Reference number: ${result.requestId}.`;
+
+            form.reset();
+
+        } catch (error) {
+            console.error("Submission error:", error);
+
+            message.className = "message error";
+            message.textContent =
+                "We could not submit your request. Please check that the Jalia Care+ server is running and try again.";
+
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Care Request";
+        }
+    });
+</script>
+
+</body>
+</html>
